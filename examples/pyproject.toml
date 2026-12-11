@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentq"
+version = "0.1.0"
+requires-python = ">=3.11"
+# Pin exact versions in a lockfile (e.g., uv.lock or requirements.lock) after compatibility checks.
+dependencies = [
+  "fastapi", "uvicorn[standard]", "pydantic", "httpx", "schemathesis",
+  "pytest", "pytest-asyncio", "playwright", "pytest-playwright", "litellm",
+  "langgraph", "paho-mqtt", "sqlalchemy", "psycopg[binary]",
+  "opentelemetry-api", "opentelemetry-sdk"
+]
+
+[project.optional-dependencies]
+crewai = ["crewai"]
+quantum = ["qiskit", "qiskit-machine-learning", "qiskit-optimization"]
+dev = ["ruff", "mypy", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
