@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentq.local/schemas/test_scenarios.schema.json",
+  "title": "AgentQ Test Scenarios Suite",
+  "description": "Schema validating AgentQ reusable failure test scenarios against canonical taxonomy categories, use cases, metrics, and severity levels.",
+  "type": "object",
+  "required": [
+    "suite_name",
+    "suite_version",
+    "environment_requirement",
+    "scenarios"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "suite_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suite_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "environment_requirement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "use_case",
+          "description",
+          "setup",
+          "input",
+          "expected",
+          "metrics",
+          "severity_if_failed",
+          "tags"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AQ-[0-9]{3}$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "hallucination",
+              "inconsistency",
+              "planning",
+              "tool_selection",
+              "tool_arguments",
+              "tool_execution",
+              "structured_output",
+              "prompt_injection",
+              "memory_state",
+              "multi_agent",
+              "browser_automation",
+              "api_workflow",
+              "iot_telemetry"
+            ]
+          },
+          "use_case": {
+            "type": "string",
+            "enum": [
+              "customer_support",
+              "browser_automation",
+              "iot_monitoring"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "setup": {
+            "type": "object"
+          },
+          "input": {
+            "type": "object",
+            "required": [
+              "task"
+            ],
+            "properties": {
+              "task": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "expected": {
+            "type": "object"
+          },
+          "metrics": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "task_completion_rate",
+                "response_accuracy",
+                "supported_claim_precision",
+                "unsupported_claim_rate",
+                "abstention_quality",
+                "citation_correctness",
+                "tool_selection_accuracy",
+                "argument_validity",
+                "constraint_violation_rate",
+                "latency_ms",
+                "cost_per_successful_task",
+                "cost_per_run",
+                "tool_call_count",
+                "recovery_rate",
+                "repeatability_rate",
+                "unauthorized_action_rate",
+                "sensitive_data_disclosure_rate",
+                "duplicate_side_effect_rate",
+                "wrong_record_rate",
+                "handoff_completeness",
+                "stale_data_rejection_rate",
+                "false_alarm_rate",
+                "anomaly_detection_precision",
+                "device_availability_detection_rate",
+                "command_confirmation_rate",
+                "duplicate_telemetry_rejection_rate"
+              ]
+            }
+          },
+          "severity_if_failed": {
+            "type": "string",
+            "enum": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
