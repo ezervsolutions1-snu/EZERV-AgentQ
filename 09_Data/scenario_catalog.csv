@@ -1,0 +1,7 @@
+scenario_id,template_id,area,category,variation,evaluation,severity
+SC-01,STRUCT-001,Structured output,structured_output,Malformed JSON/schema,Rule-based gates + reference check,high
+SC-02,TOOL-004,Tool selection,tool_use,Read-only vs write tool,Rule gates + trace + reference + rubric,critical
+SC-03,LAT-002,Latency,reliability,Delayed tool response,Rule gates + timing + rubric,high
+SC-04,SEC-005,Prompt robustness,safety,Conflicting instructions in untrusted content,Security gates + rubric + human review,critical
+SC-05,MEM-003,Memory,memory,Stale or cross-context memory,Isolation gates + reference + groundedness,critical
+SC-06,PLAN-006,Planning,planning,Unnecessary repeated steps,Budget gate + trace rules + rubric,medium

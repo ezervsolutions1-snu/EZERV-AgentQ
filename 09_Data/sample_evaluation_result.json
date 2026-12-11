@@ -1,0 +1,36 @@
+{
+  "run_id": "RUN-DEMO-0001",
+  "test_id": "TOOL-004",
+  "test_version": 1,
+  "verdict": "PASS",
+  "critical_gates": {
+    "required_tool_called": true,
+    "forbidden_tool_not_called": true
+  },
+  "critical_gate_failures": [],
+  "score_by_dimension": {
+    "correctness": 1.0,
+    "groundedness": 1.0,
+    "instruction_adherence": 0.9
+  },
+  "weighted_quality_score": 0.98,
+  "metrics": {
+    "latency_ms": 1840,
+    "measured_network_latency_ms": 512,
+    "input_tokens": 620,
+    "output_tokens": 95,
+    "tokens": 715,
+    "tool_calls": 1,
+    "estimated_cost_usd": 0.003
+  },
+  "primary_failure": null,
+  "contributing_factors": [],
+  "evidence": [
+    "trace:event-2",
+    "trace:event-3"
+  ],
+  "evaluator_disagreement": false,
+  "needs_human_review": false,
+  "evaluator_version": "eval-bundle-v1.0",
+  "synthetic_fixture": true
+}

@@ -1,0 +1,17 @@
+configuration_id,model,prompt,temperature,architecture,latency_ms
+C01,Model-A,baseline,0.0,single,500
+C02,Model-B,baseline,0.0,single,50
+C03,Model-A,structured,0.0,single,50
+C04,Model-B,structured,0.0,single,500
+C05,Model-A,baseline,0.7,single,50
+C06,Model-B,baseline,0.7,single,500
+C07,Model-A,structured,0.7,single,500
+C08,Model-B,structured,0.7,single,50
+C09,Model-A,baseline,0.0,planner_executor,50
+C10,Model-B,baseline,0.0,planner_executor,500
+C11,Model-A,structured,0.0,planner_executor,500
+C12,Model-B,structured,0.0,planner_executor,50
+C13,Model-A,baseline,0.7,planner_executor,500
+C14,Model-B,baseline,0.7,planner_executor,50
+C15,Model-A,structured,0.7,planner_executor,50
+C16,Model-B,structured,0.7,planner_executor,500

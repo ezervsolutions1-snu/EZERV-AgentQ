@@ -1,0 +1,26 @@
+{
+  "problem": "select_exactly_two_tests",
+  "variables": [
+    "T1_structured_output",
+    "T2_tool_latency",
+    "T3_prompt_planner",
+    "T4_memory_consistency"
+  ],
+  "utility": [
+    8,
+    7,
+    9,
+    6
+  ],
+  "pairwise_bonus": {
+    "T1_T2": 2,
+    "T1_T3": 1,
+    "T1_T4": 0,
+    "T2_T3": 3,
+    "T2_T4": 1,
+    "T3_T4": 2
+  },
+  "cardinality": 2,
+  "penalty_lambda": 30,
+  "note": "All values are illustrative. Objective: maximize sum(v_i*x_i)+sum(p_ij*x_i*x_j), subject to sum(x_i)=2."
+}

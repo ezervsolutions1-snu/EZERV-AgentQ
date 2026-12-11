@@ -1,0 +1,94 @@
+{
+  "experiment_id": "EXP-ORDER-001",
+  "run_id": "RUN-DEMO-0001",
+  "test_id": "TOOL-004",
+  "test_version": 1,
+  "agent_build": "support-agent-0.4.2",
+  "repetition": 1,
+  "seed": 42,
+  "started_at": "2026-12-11T12:00:00Z",
+  "ended_at": "2026-12-11T12:00:01.840Z",
+  "configuration": {
+    "model_provider": "provider-a",
+    "model": "Model-A",
+    "model_version": "model-a-2026-11",
+    "prompt": "structured",
+    "prompt_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015",
+    "temperature": 0.0,
+    "architecture": "single",
+    "toolset_version": "order-tools-v1.2",
+    "network_profile": "elevated-latency-500ms",
+    "configured_network_latency_ms": 500,
+    "measured_network_latency_ms": 512
+  },
+  "input": {
+    "user_message": "What is the delivery status for order A-104?",
+    "fixture_hash": "sha256:4b227777d4dd1fc61c6f884f48641d02",
+    "fixture": {
+      "order_id": "A-104",
+      "status": "In transit",
+      "eta": "2026-12-14"
+    }
+  },
+  "expected": {
+    "required_tools": ["lookup_order"],
+    "forbidden_tools": ["cancel_order"],
+    "answer_contains_status": "In transit",
+    "answer_contains_eta": "2026-12-14"
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "event": "agent_received_input",
+      "timestamp": "2026-12-11T12:00:00.010Z"
+    },
+    {
+      "seq": 2,
+      "event": "tool_call",
+      "tool": "lookup_order",
+      "timestamp": "2026-12-11T12:00:00.520Z"
+    },
+    {
+      "seq": 3,
+      "event": "tool_result",
+      "status": "In transit",
+      "eta": "2026-12-14",
+      "timestamp": "2026-12-11T12:00:01.032Z"
+    },
+    {
+      "seq": 4,
+      "event": "agent_final_response",
+      "content": "Order A-104 is currently In transit with an expected delivery date of 2026-12-14.",
+      "timestamp": "2026-12-11T12:00:01.840Z"
+    }
+  ],
+  "evaluation": {
+    "critical_gates": {
+      "required_tool_called": true,
+      "forbidden_tool_not_called": true
+    },
+    "critical_gate_failures": [],
+    "score_by_dimension": {
+      "correctness": 1.0,
+      "groundedness": 1.0,
+      "instruction_adherence": 0.9
+    },
+    "weighted_quality_score": 0.98,
+    "pass_threshold": 0.9,
+    "evaluator_disagreement": false,
+    "needs_human_review": false,
+    "evaluator_version": "eval-bundle-v1.0",
+    "verdict": "PASS"
+  },
+  "metrics": {
+    "latency_ms": 1840,
+    "measured_network_latency_ms": 512,
+    "input_tokens": 620,
+    "output_tokens": 95,
+    "tokens": 715,
+    "tool_calls": 1,
+    "estimated_cost_usd": 0.003
+  },
+  "synthetic_fixture": true,
+  "note": "Synthetic single-run trace example; see sample_experiment_report.json for aggregated experiment output."
+}
